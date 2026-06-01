@@ -1,0 +1,5 @@
+spring:
+  config:
+    name: agentScope_java-app
+  profiles:
+    active: dev

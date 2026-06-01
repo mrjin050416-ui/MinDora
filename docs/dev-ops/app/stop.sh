@@ -1,0 +1,1 @@
+docker stop agentScope_java
