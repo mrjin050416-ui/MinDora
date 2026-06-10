@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.agentScopeai.infrastructure.dao.IAgentSessionDao">
+
+    <resultMap id="AgentSessionMap" type="cn.agentScopeai.infrastructure.dao.po.AgentSessionPO">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="session_id" property="sessionId"/>
+        <result column="session_key" property="sessionKey"/>
+        <result column="session_role" property="sessionRole"/>
+        <result column="session_message" property="session_message"/>
+        <result column="session_value" property="sessionValue"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="cn.agentScopeai.infrastructure.dao.po.AgentSessionPO" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO agent_session (user_id, session_id, session_role, session_message, session_value, create_time, update_time)
+        VALUES (#{userId}, #{sessionId},  #{sessionRole}, #{session_message}, #{sessionValue}, NOW(), NOW())
+    </insert>
+
+
+    <select id="queryBySessionId" resultMap="AgentSessionMap">
+        select user_id, session_id, session_role,session_message
+        from agent_session
+        where session_id = #{sessionId} and user_id = #{userId}
+    </select>
+
+    <delete id="deleteBySessionId">
+        delete from agent_session
+        where session_id = #{sessionId} and user_id = #{userId}
+    </delete>
+
+    <select id="listDistinctSessionIds" parameterType="string" resultType="cn.agentScopeai.api.dto.SessionKeyVO">
+        select session_id as sessionId, MIN(create_time) as createTime
+        from agent_session 
+        where user_id = #{userId}
+        group by session_id
+        order by createTime DESC
+    </select>
+
+
+</mapper>

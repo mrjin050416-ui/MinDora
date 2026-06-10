@@ -40,6 +40,10 @@
             <groupId>cn.agentScopeai</groupId>
             <artifactId>agentScope_java-domain</artifactId>
         </dependency>
+        <dependency>
+            <groupId>org.glassfish.jaxb</groupId>
+            <artifactId>jaxb-runtime</artifactId>
+        </dependency>
     </dependencies>
 
     <build>

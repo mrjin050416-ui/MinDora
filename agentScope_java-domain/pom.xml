@@ -10,6 +10,26 @@
     <artifactId>agentScope_java-domain</artifactId>
 
     <dependencies>
+
+        <dependency>
+            <groupId>io.agentscope</groupId>
+            <artifactId>agentscope</artifactId>
+            <version>1.0.12</version>
+        </dependency>
+        <!-- 在 agentscope 基础上加
+        <dependency>
+            <groupId>com.openai</groupId>
+            <artifactId>openai-java</artifactId>
+        </dependency>
+        &lt;!&ndash; 在 agentscope 基础上加 &ndash;&gt;
+        <dependency>
+            <groupId>io.qdrant</groupId>
+            <artifactId>client</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.pdfbox</groupId>
+            <artifactId>pdfbox</artifactId>
+        </dependency>-->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
@@ -42,6 +62,10 @@
         <dependency>
             <groupId>cn.agentScopeai</groupId>
             <artifactId>agentScope_java-types</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.agentScopeai</groupId>
+            <artifactId>agentScope_java-api</artifactId>
         </dependency>
     </dependencies>
 
