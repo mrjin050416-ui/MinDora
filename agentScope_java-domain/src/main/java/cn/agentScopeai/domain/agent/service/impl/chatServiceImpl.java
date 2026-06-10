@@ -47,6 +47,7 @@ public class chatServiceImpl implements chatService {
                 )
                 .build();
 
+
         // 先加载历史会话
         chatRepository.loadMessage(agent, sessionId, userId);
 
